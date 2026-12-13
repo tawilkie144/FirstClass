@@ -1,0 +1,12 @@
+*.log
+logs/
+
+*.bak
+*.bak.*
+
+*.tmp
+*.swp
+*~
+
+.zsh_history
+/AGENTS.md

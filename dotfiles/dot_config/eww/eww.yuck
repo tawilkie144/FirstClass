@@ -1,0 +1,62 @@
+(defpoll workspaces
+  :interval "2s"
+  :initial "[]"
+  `niri msg --json workspaces`)
+
+(defpoll network
+  :interval "5s"
+  :initial "offline"
+  `ip -o route show default 2>/dev/null | awk 'NR == 1 {print $5; found=1} END {if (!found) print "offline"}'`)
+
+(defpoll volume
+  :interval "2s"
+  :initial "N/A"
+  `if command -v wpctl >/dev/null 2>&1; then wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk 'NF {if ($0 ~ /MUTED/) print "muted"; else printf "%d%%", $2 * 100; found=1} END {if (!found) print "N/A"}'; else printf "N/A"; fi`)
+
+(defwidget workspace-list []
+  (box :class "workspace-list" :spacing 3
+    (for ws in workspaces
+      (button
+        :class {ws.is_focused ? "workspace active" : "workspace"}
+        :onclick "niri msg action focus-workspace ${ws.idx}"
+        (label :text "${ws.name ?: ws.idx}")))))
+
+(defwidget module [name value]
+  (box :class "module"
+    (label :class "module-name" :text name)
+    (label :class "module-value" :text value)))
+
+(defwidget bar-content []
+  (centerbox :class "bar-content"
+    (box :class "sector sector-left"
+      (workspace-list))
+    (box :class "sector sector-center"
+      (label
+        :class "date"
+        :text {formattime(EWW_TIME, "%a %d %b")})
+      (label
+        :class "clock"
+        :text {formattime(EWW_TIME, "%H:%M")}))
+    (box :class "sector sector-right"
+      (module :name "NET" :value network)
+      (button
+        :class "module volume"
+        :tooltip "Click to toggle mute"
+        :onclick "if command -v wpctl >/dev/null 2>&1; then wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; fi"
+        (label :text "VOL ${volume}"))
+      (module :name "CPU" :value "${round(EWW_CPU.avg, 0)}%")
+      (module :name "MEM" :value "${round(EWW_RAM.used_mem_perc, 0)}%"))))
+
+(defwindow bar
+  :monitor 0
+  :geometry (geometry
+    :x "0%"
+    :y "0px"
+    :width "100%"
+    :height "38px"
+    :anchor "top center")
+  :stacking "fg"
+  :exclusive true
+  :focusable "none"
+  :namespace "firstclass-eww-bar"
+  (bar-content))

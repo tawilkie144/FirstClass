@@ -1,0 +1,16 @@
+# base tools
+git
+chezmoi
+neovim
+# Shell
+zsh
+# Window Manager
+niri
+# Terminal Emulator
+ghostty
+# dev and dependencies
+cargo
+rust
+# fonts
+ttc-iosevka
+ttc-iosevka-etoile
