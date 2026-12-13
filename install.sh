@@ -105,6 +105,44 @@ log "Applying dotfiles..."
 
 require_command chezmoi
 
+CHEZMOI_SOURCE_PARENT="${XDG_DATA_HOME:-$HOME/.local/share}"
+CHEZMOI_SOURCE_DIR="$CHEZMOI_SOURCE_PARENT/chezmoi"
+
+if [[ -L "$CHEZMOI_SOURCE_DIR" ]]; then
+	if [[ "$(readlink -f -- "$CHEZMOI_SOURCE_DIR")" != "$(readlink -f -- "$REPO_ROOT")" ]]; then
+		error "Chezmoi source path is already linked elsewhere: $CHEZMOI_SOURCE_DIR"
+		exit 1
+	fi
+elif [[ -e "$CHEZMOI_SOURCE_DIR" ]]; then
+	if [[ -d "$CHEZMOI_SOURCE_DIR" ]] &&
+		[[ -z "$(find "$CHEZMOI_SOURCE_DIR" -mindepth 1 -maxdepth 1 -print -quit)" ]]; then
+		if ! rmdir -- "$CHEZMOI_SOURCE_DIR"; then
+			error "Could not remove empty chezmoi source path: $CHEZMOI_SOURCE_DIR"
+			exit 1
+		fi
+	else
+		error "Chezmoi source path already exists: $CHEZMOI_SOURCE_DIR; move it aside before linking this checkout as the chezmoi source."
+		exit 1
+	fi
+fi
+
+if [[ ! -e "$CHEZMOI_SOURCE_DIR" && ! -L "$CHEZMOI_SOURCE_DIR" ]]; then
+	mkdir -p -- "$CHEZMOI_SOURCE_PARENT"
+	ln -s -- "$REPO_ROOT" "$CHEZMOI_SOURCE_DIR"
+	log "Linked chezmoi source to $REPO_ROOT"
+fi
+
+if ! EXPECTED_CHEZMOI_SOURCE="$(chezmoi --source "$REPO_ROOT" source-path)" ||
+	! CONFIGURED_CHEZMOI_SOURCE="$(chezmoi source-path)"; then
+	error "Could not determine the configured chezmoi source path."
+	exit 1
+fi
+
+if [[ "$(readlink -f -- "$EXPECTED_CHEZMOI_SOURCE")" != "$(readlink -f -- "$CONFIGURED_CHEZMOI_SOURCE")" ]]; then
+	error "Chezmoi is configured to use a different source path: $CONFIGURED_CHEZMOI_SOURCE"
+	exit 1
+fi
+
 chezmoi apply
 
 # =============================================================================
