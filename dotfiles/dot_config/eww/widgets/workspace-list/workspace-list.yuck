@@ -2,17 +2,17 @@
   :initial "[]"
   `niri msg --json event-stream | grep --line-buffered -E '"(WorkspacesChanged|WorkspaceActivated|OverviewOpenedOrClosed)"' | while IFS= read -r _; do niri msg --json workspaces | "$HOME/.local/bin/firstclass-eww-workspaces"; done`)
 
-(defpoll workspace-widget-color
+(defpoll workspace-icon-color
   :interval "5s"
   :initial "transparent"
   :run-while {workspaces != "[]"}
-  `grep 'widget-color:' colors.scss | grep -oE '#[[:xdigit:]]{6}'`)
+  `grep 'widget-icon-color:' colors.scss | grep -oE '#[[:xdigit:]]{6}'`)
 
-(defpoll workspace-highlight-color
+(defpoll workspace-accent-color
   :interval "5s"
   :initial "transparent"
   :run-while {workspaces != "[]"}
-  `grep 'widget-highlight-color:' colors.scss | grep -oE '#[[:xdigit:]]{6}'`)
+  `grep 'widget-accent-color:' colors.scss | grep -oE '#[[:xdigit:]]{6}'`)
 
 (defwidget workspace-list [screen]
   (box :class "workspace-list" :spacing 3 :space-evenly false
@@ -23,15 +23,15 @@
         :onclick "niri msg action focus-workspace ${ws.idx}"
         (overlay
           (image
-            :class "workspace-circle"
-            :path "${EWW_CONFIG_DIR}/widgets/workspace-circle.svg"
+            :class "workspace-icon"
+            :path "${EWW_CONFIG_DIR}/widgets/icons/workspace-icon.svg"
             :image-width 16
             :image-height 16
-            :fill-svg {workspace-widget-color})
+            :fill-svg {workspace-icon-color})
           (image
-            :class "workspace-ring"
-            :path "${EWW_CONFIG_DIR}/widgets/workspace-ring.svg"
+            :class "selected-decoration"
+            :visible {ws.is_active}
+            :path "${EWW_CONFIG_DIR}/widgets/icons/selected-decoration.svg"
             :image-width 16
             :image-height 16
-            :fill-svg {workspace-highlight-color}
-            :visible {ws.is_active}))))))
+            :fill-svg {workspace-accent-color}))))))

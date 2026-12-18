@@ -1,10 +1,10 @@
-(include "./widgets/workspace-list.yuck")
-(include "./widgets/date.yuck")
-(include "./widgets/clock.yuck")
-(include "./widgets/network.yuck")
-(include "./widgets/volume.yuck")
-(include "./widgets/cpu.yuck")
-(include "./widgets/memory.yuck")
+(include "./widgets/workspace-list/workspace-list.yuck")
+(include "./widgets/date/date.yuck")
+(include "./widgets/clock/clock.yuck")
+(include "./widgets/network/network.yuck")
+(include "./widgets/volume/volume.yuck")
+(include "./widgets/cpu/cpu.yuck")
+(include "./widgets/memory/memory.yuck")
 
 (defwindow bar [screen]
   :monitor {screen}

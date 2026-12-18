@@ -1,23 +1,18 @@
 @import "colors";
-@import "widgets/workspace-list";
+@import "widgets/workspace-list/workspace-list";
 @import "widgets/module";
-@import "widgets/date";
-@import "widgets/clock";
-@import "widgets/network";
-@import "widgets/volume";
-@import "widgets/cpu";
-@import "widgets/memory";
+@import "widgets/date/date";
+@import "widgets/clock/clock";
+@import "widgets/network/network";
+@import "widgets/volume/volume";
+@import "widgets/cpu/cpu";
+@import "widgets/memory/memory";
 
-$border: rgba($text-color, 0.12 * $opacity);
-
-* {
-  font-family: "Iosevka Term";
-  font-size: 12px;
-}
+$border: rgba($widget-text-color, 0.12 * $opacity);
 
 window {
   background-color: transparent;
-  color: $text-color;
+  color: $widget-text-color;
 }
 
 .bar-content {
@@ -27,7 +22,7 @@ window {
 }
 
 .sector {
-  background-color: rgba($widget-color, $opacity);
+  background-color: rgba($widget-background-color, $widget-background-opacity);
   border: 1px solid $border;
   border-radius: 9px;
   padding: 0 9px;

@@ -2,11 +2,11 @@ button.volume-widget {
   background-color: transparent;
   border: 0;
   box-shadow: none;
-  color: $text-color;
+  color: $widget-text-color;
   padding: 2px 7px;
   border-radius: 6px;
 }
 
 button.volume-widget:hover {
-  background-color: rgba($widget-highlight-color, 0.12 * $opacity);
+  background-color: rgba($widget-accent-color, 0.12 * $opacity);
 }

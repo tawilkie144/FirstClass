@@ -4,17 +4,21 @@
 
 button.workspace {
   background-color: transparent;
+  background-image: none;
   border: 0;
   box-shadow: none;
   padding: 0;
   border-radius: 999px;
 }
 
-image.workspace-circle,
-image.workspace-ring {
+image.workspace-icon {
   opacity: $opacity;
 }
 
+image.selected-decoration {
+  opacity: 1;
+}
+
 button.workspace:hover {
-  background-color: rgba($widget-highlight-color, $opacity);
+  background-color: rgba($widget-accent-color, $opacity);
 }
