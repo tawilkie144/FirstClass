@@ -1,12 +1,27 @@
 .date {
   color: $widget-text-secondary-color;
-  margin-right: 8px;
 }
 
 .date-button {
-  background-color: rgba($widget-background-color, $widget-background-opacity);
   border-radius: 4px;
-  padding: 0 4px;
+  margin-right: 8px;
+}
+
+.date-weekday-indicators {
+  margin: 0;
+  padding: 0 0 2px 0;
+  min-height: 0;
+}
+
+.date-weekday-dot {
+  background-color: $widget-text-secondary-color;
+  border-radius: 50%;
+  min-width: 3px;
+  min-height: 3px;
+}
+
+.date-weekday-dot.current {
+  background-color: $widget-text-emphasis;
 }
 
 .date-calendar-container {

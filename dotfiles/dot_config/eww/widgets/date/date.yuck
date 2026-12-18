@@ -1,11 +1,31 @@
-(defwidget date-widget [screen]
+(defvar date-weekdays "[7, 1, 2, 3, 4, 5, 6]")
+
+(defpoll current-weekday
+  :interval "60m"
+  `date +%u`)
+
+(defwidget date-widget [screen ?day-decoration]
   (eventbox
     :class "date-button"
     :cursor "pointer"
     :onclick "eww open --toggle date-calendar --id date-calendar-${screen} --screen ${screen} --arg screen=${screen}"
-    (label
-      :class "date"
-      :text {formattime(EWW_TIME, "%-d %b, %Y")})))
+    (overlay
+      (label
+        :class "date"
+        :text {formattime(EWW_TIME, "%-d %b %Y")})
+      (box
+        :class "date-weekday-indicators"
+        :hexpand true
+        :halign "fill"
+        :valign "end"
+        :spacing 0
+        :visible {day-decoration != ""}
+        (for weekday in date-weekdays
+          (box :class "date-weekday-cell" :hexpand true
+            (box
+              :class {weekday == current-weekday ? "date-weekday-dot current" : "date-weekday-dot"}
+              :halign "center"
+              :valign "center")))))))
 
 (defwidget date-calendar-content [screen]
   (overlay
