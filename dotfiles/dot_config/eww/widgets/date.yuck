@@ -1,0 +1,4 @@
+(defwidget date-widget []
+  (label
+    :class "date"
+    :text {formattime(EWW_TIME, "%a %d %b")}))

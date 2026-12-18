@@ -1,0 +1,4 @@
+(defwidget clock-widget []
+  (label
+    :class "clock"
+    :text {formattime(EWW_TIME, "%H:%M")}))

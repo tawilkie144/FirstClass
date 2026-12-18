@@ -7,8 +7,8 @@ Requisite=graphical-session.target
 [Service]
 Type=simple
 ExecStart=%h/.local/bin/eww --no-daemonize daemon
-ExecStartPost=%h/.local/bin/eww open bar
-ExecStop=%h/.local/bin/eww close bar
+ExecStartPost=%h/.local/bin/firstclass-eww-bars open
+ExecStop=%h/.local/bin/firstclass-eww-bars close
 Restart=on-failure
 RestartSec=2
 

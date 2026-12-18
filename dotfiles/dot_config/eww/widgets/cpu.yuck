@@ -1,0 +1,4 @@
+(defwidget cpu-widget []
+  (box :class "cpu-widget"
+    (label :class "cpu-name" :text "CPU")
+    (label :class "cpu-value" :text "${round(EWW_CPU.avg, 0)}%")))

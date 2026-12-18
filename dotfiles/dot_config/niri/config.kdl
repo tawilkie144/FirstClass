@@ -56,6 +56,7 @@ layer-rule {
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Return hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
+    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+O repeat=false { toggle-overview; }
     Mod+Q repeat=false { close-window; }
 

@@ -1,0 +1,20 @@
+.workspace-list {
+  padding: 0 2px;
+}
+
+button.workspace {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 999px;
+}
+
+image.workspace-circle,
+image.workspace-ring {
+  opacity: $opacity;
+}
+
+button.workspace:hover {
+  background-color: rgba($widget-highlight-color, $opacity);
+}

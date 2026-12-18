@@ -1,0 +1,4 @@
+(defwidget memory-widget []
+  (box :class "memory-widget"
+    (label :class "memory-name" :text "MEM")
+    (label :class "memory-value" :text "${round(EWW_RAM.used_mem_perc, 0)}%")))

@@ -1,10 +1,14 @@
-$bar-background: rgba(18, 21, 29, 0.78);
-$sector-background: rgba(34, 39, 51, 0.72);
-$accent: #8bd5ca;
-$text: #cad3f5;
-$muted: #939ab7;
-$active-text: #11151d;
-$border: rgba(202, 211, 245, 0.12);
+@import "colors";
+@import "widgets/workspace-list";
+@import "widgets/module";
+@import "widgets/date";
+@import "widgets/clock";
+@import "widgets/network";
+@import "widgets/volume";
+@import "widgets/cpu";
+@import "widgets/memory";
+
+$border: rgba($text-color, 0.12 * $opacity);
 
 * {
   font-family: "Iosevka Term";
@@ -13,17 +17,17 @@ $border: rgba(202, 211, 245, 0.12);
 
 window {
   background-color: transparent;
-  color: $text;
+  color: $text-color;
 }
 
 .bar-content {
-  background-color: $bar-background;
+  background-color: rgba($background-color, $opacity);
   border-bottom: 1px solid $border;
   padding: 3px 8px;
 }
 
 .sector {
-  background-color: $sector-background;
+  background-color: rgba($widget-color, $opacity);
   border: 1px solid $border;
   border-radius: 9px;
   padding: 0 9px;
@@ -41,61 +45,4 @@ window {
 .sector-right {
   margin-left: 6px;
   padding: 0 8px;
-}
-
-.workspace-list {
-  padding: 0 2px;
-}
-
-button.workspace,
-button.module {
-  background-color: transparent;
-  border: 0;
-  box-shadow: none;
-  color: $text;
-  padding: 2px 7px;
-}
-
-button.workspace {
-  border-radius: 6px;
-  min-width: 20px;
-}
-
-button.workspace:hover,
-button.module:hover {
-  background-color: rgba(202, 211, 245, 0.12);
-}
-
-button.workspace.active {
-  background-color: $accent;
-  color: $active-text;
-}
-
-.module {
-  padding: 0 5px;
-}
-
-.module-name {
-  color: $muted;
-  font-size: 10px;
-  margin-right: 4px;
-}
-
-.module-value,
-.clock {
-  color: $text;
-}
-
-.date {
-  color: $muted;
-  margin-right: 8px;
-}
-
-.clock {
-  color: $accent;
-  font-weight: bold;
-}
-
-button.volume {
-  border-radius: 6px;
 }

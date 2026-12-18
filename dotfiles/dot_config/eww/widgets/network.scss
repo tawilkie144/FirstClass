@@ -1,0 +1,11 @@
+.network-widget {
+  @include module-container;
+}
+
+.network-name {
+  @include module-name;
+}
+
+.network-value {
+  @include module-value;
+}

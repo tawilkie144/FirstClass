@@ -1,0 +1,11 @@
+.memory-widget {
+  @include module-container;
+}
+
+.memory-name {
+  @include module-name;
+}
+
+.memory-value {
+  @include module-value;
+}

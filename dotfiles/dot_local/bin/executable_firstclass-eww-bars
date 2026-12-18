@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+EWW="$HOME/.local/bin/eww"
+
+close_bars() {
+	local active_windows
+	local window_id
+	local -a window_ids=()
+
+	active_windows="$("$EWW" active-windows)"
+	mapfile -t window_ids < <(
+		printf '%s\n' "$active_windows" |
+			awk -F ': ' '$1 ~ /^firstclass-eww-bar-/ { print $1 }'
+	)
+
+	for window_id in "${window_ids[@]}"; do
+		"$EWW" close "$window_id"
+	done
+}
+
+case "${1:-open}" in
+	open)
+		outputs="$(niri msg outputs)"
+		mapfile -t monitors < <(
+			printf '%s\n' "$outputs" |
+				sed -n 's/^Output .* (\([^()]*\))$/\1/p'
+		)
+
+		if (( ${#monitors[@]} == 0 )); then
+			printf 'No Niri outputs found; cannot open Eww bars.\n' >&2
+			exit 1
+		fi
+
+		close_bars
+		for monitor in "${monitors[@]}"; do
+			"$EWW" open bar \
+				--id "firstclass-eww-bar-$monitor" \
+				--screen "$monitor"
+		done
+		;;
+	close)
+		close_bars
+		;;
+	*)
+		printf 'Usage: %s [open|close]\n' "${0##*/}" >&2
+		exit 2
+		;;
+esac

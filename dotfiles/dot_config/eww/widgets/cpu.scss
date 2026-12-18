@@ -1,0 +1,11 @@
+.cpu-widget {
+  @include module-container;
+}
+
+.cpu-name {
+  @include module-name;
+}
+
+.cpu-value {
+  @include module-value;
+}

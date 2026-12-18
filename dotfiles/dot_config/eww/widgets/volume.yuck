@@ -1,0 +1,11 @@
+(defpoll volume
+  :interval "2s"
+  :initial "N/A"
+  `if command -v wpctl >/dev/null 2>&1; then wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk 'NF {if ($0 ~ /MUTED/) print "muted"; else printf "%d%%", $2 * 100; found=1} END {if (!found) print "N/A"}'; else printf "N/A"; fi`)
+
+(defwidget volume-widget []
+  (button
+    :class "volume-widget"
+    :tooltip "Click to toggle mute"
+    :onclick "if command -v wpctl >/dev/null 2>&1; then wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; fi"
+    (label :text "VOL ${volume}")))

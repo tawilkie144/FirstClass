@@ -1,0 +1,9 @@
+(defpoll network
+  :interval "5s"
+  :initial "offline"
+  `ip -o route show default 2>/dev/null | awk 'NR == 1 {print $5; found=1} END {if (!found) print "offline"}'`)
+
+(defwidget network-widget []
+  (box :class "network-widget"
+    (label :class "network-name" :text "NET")
+    (label :class "network-value" :text network)))
