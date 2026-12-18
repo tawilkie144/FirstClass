@@ -1,4 +1,41 @@
-(defwidget date-widget []
-  (label
-    :class "date"
-    :text {formattime(EWW_TIME, "%a %d %b")}))
+(defwidget date-widget [screen]
+  (eventbox
+    :class "date-button"
+    :cursor "pointer"
+    :onclick "eww open --toggle date-calendar --id date-calendar-${screen} --screen ${screen} --arg screen=${screen}"
+    (label
+      :class "date"
+      :text {formattime(EWW_TIME, "%-d %b, %Y")})))
+
+(defwidget date-calendar-content [screen]
+  (overlay
+    (eventbox
+      :class "date-calendar-dismissal"
+      :hexpand true
+      :vexpand true
+      :onclick "eww close date-calendar-${screen}"
+      (label :text ""))
+    (eventbox
+      :class "date-calendar-container"
+      :halign "center"
+      :valign "start"
+      (box :class "date-calendar-padding"
+        (calendar
+          :class "date-calendar"
+          :show-heading true
+          :show-day-names true
+          :show-week-numbers false)))))
+
+(defwindow date-calendar [screen]
+  :monitor {screen}
+  :geometry (geometry
+    :x "0%"
+    :y "0%"
+    :width "100%"
+    :height "100%"
+    :anchor "top left")
+  :stacking "overlay"
+  :exclusive false
+  :focusable "ondemand"
+  :namespace "firstclass-date-calendar"
+  (date-calendar-content :screen screen))

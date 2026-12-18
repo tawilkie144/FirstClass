@@ -22,7 +22,7 @@
     (box :class "sector sector-left"
       (workspace-list :screen screen))
     (box :class "sector sector-center"
-      (date-widget)
+      (date-widget :screen screen)
       (clock-widget))
     (box :class "sector sector-right"
       (network-widget)
